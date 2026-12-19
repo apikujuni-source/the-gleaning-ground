@@ -45,10 +45,10 @@
           "value": "The Vision"
         },
         {
-          "label": "Paragraph — The book is the foundation. The website expands each chapter th…",
+          "label": "Paragraph — The Vision",
           "xpath": "/html/body/main/section[2]/div/article/p[1]",
-          "mode": "text",
-          "value": "The book is the foundation. The website expands each chapter through Bible studies, teaching series, podcast conversations, journal exercises, and group resources."
+          "mode": "html",
+          "value": "Built on the foundation of <em>The Divine Blueprint</em>, this website brings the book’s central message to life by exploring each chapter through Bible studies, teaching series, podcast conversations, guided reflections, and group study resources."
         },
         {
           "label": "Heading — Gleaning Ground",
