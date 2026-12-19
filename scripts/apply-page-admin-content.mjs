@@ -152,7 +152,7 @@ const runtime = `(() => {
   // Resolve all indexed siblings before removal so p[2] still means p[2].
   const deleted = (page.deletedText || []).map(find);
   for (const node of deleted) {
-    if (node?.matches("main p, main h1, main h2, main h3, main h4, main h5, main h6, main small") &&
+    if (node?.matches("main p, main h1, main h2, main h3, main h4, main h5, main h6, main small, main blockquote") &&
         !node.querySelector("input, select, textarea, button, form, .official-site-logo")) {
       node.remove();
     }
@@ -312,6 +312,7 @@ const mainTextSlots = {
     "/html/body/main/section[2]/div/div[1]/div/h2",
     "/html/body/main/section[2]/div/div[1]/div/p[1]",
     "/html/body/main/section[2]/div/div[1]/div/p[2]",
+    "/html/body/main/section[2]/div/div[1]/blockquote",
     "/html/body/main/section[2]/div/h2[1]",
     "/html/body/main/section[2]/div/p[1]",
     "/html/body/main/section[2]/div/div[2]/div[1]/h3",
