@@ -40,19 +40,13 @@
           "label": "Heading — Why “Gleaning Ground”?",
           "xpath": "/html/body/main/section[2]/div/div[1]/div/h2",
           "mode": "text",
-          "value": "Why “Gleaning Ground”?"
-        },
-        {
-          "label": "Paragraph — In Scripture, gleaning is the careful gathering of what remains…",
-          "xpath": "/html/body/main/section[2]/div/div[1]/div/p[1]",
-          "mode": "text",
-          "value": "In Scripture, gleaning is the careful gathering of what remains after the harvest. It is an act of attention, humility, provision, and stewardship."
+          "value": "Why Gleaning Ground?"
         },
         {
           "label": "Paragraph — Gleaning Ground is a place where people can gather enduring tru…",
           "xpath": "/html/body/main/section[2]/div/div[1]/div/p[2]",
           "mode": "text",
-          "value": "Gleaning Ground is a place where people can gather enduring truth from God’s Word—truth that strengthens faith, forms character, and equips believers to live with purpose."
+          "value": "Gleaning Ground is a place where people can gather enduring truth from God’s Word—truth that strengthens faith, forms character, and equips believers to live with purpose.\n"
         },
         {
           "label": "Heading — Our mission",
@@ -124,7 +118,7 @@
           "label": "Paragraph — Ayo-Paul Ikujuni is a Christian author, teacher, and scientist…",
           "xpath": "/html/body/main/section[2]/div/p[2]",
           "mode": "text",
-          "value": "Ayo-Paul Ikujuni is a Christian author, teacher, and scientist committed to helping believers grow in spiritual understanding, maturity, and kingdom responsibility. His work brings biblical teaching into practical journeys readers can reflect on, discuss, and live."
+          "value": "Ayo-Paul Ikujuni is a Christian author, a Bible student, and scientist committed to helping believers grow in spiritual understanding, maturity, and kingdom responsibility. His work brings biblical teaching into practical journeys readers can reflect on, discuss, and live."
         }
       ],
       "linkFields": [],
