@@ -149,6 +149,15 @@ const runtime = `(() => {
     }
   }
 
+  // Resolve all indexed siblings before removal so p[2] still means p[2].
+  const deleted = (page.deletedText || []).map(find);
+  for (const node of deleted) {
+    if (node?.matches("main p, main h1, main h2, main h3, main h4, main h5, main h6, main small") &&
+        !node.querySelector("input, select, textarea, button, form, .official-site-logo")) {
+      node.remove();
+    }
+  }
+
   for (const logo of document.querySelectorAll(".official-site-logo")) {
     enforceOfficialLogo(logo);
   }
@@ -264,6 +273,107 @@ async function prepareForPage(value) {
   return prepared;
 }
 
+// Template selectors from the main site before the first CMS deletion (6599bc1).
+// Keep these in sync when adding or moving editable text in a template.
+// Only registered static copy is removable. Never infer deletions from the DOM.
+const mainTextSlots = {
+  "/": [
+    "/html/body/main/section[1]/div[2]/div[1]/p[1]",
+    "/html/body/main/section[1]/div[2]/div[1]/h1",
+    "/html/body/main/section[1]/div[2]/div[1]/p[2]",
+    "/html/body/main/section[2]/div/div[1]/p[1]",
+    "/html/body/main/section[2]/div/div[1]/h2",
+    "/html/body/main/section[2]/div/div[1]/p[2]",
+    "/html/body/main/section[2]/div/div[2]/a[1]/div/h3",
+    "/html/body/main/section[2]/div/div[2]/a[1]/div/p",
+    "/html/body/main/section[2]/div/div[2]/a[2]/div/h3",
+    "/html/body/main/section[2]/div/div[2]/a[2]/div/p",
+    "/html/body/main/section[2]/div/div[2]/a[3]/div/h3",
+    "/html/body/main/section[2]/div/div[2]/a[3]/div/p",
+    "/html/body/main/section[2]/div/div[2]/a[4]/div/h3",
+    "/html/body/main/section[2]/div/div[2]/a[4]/div/p",
+    "/html/body/main/section[3]/div/div[1]/p[1]",
+    "/html/body/main/section[3]/div/div[1]/h2",
+    "/html/body/main/section[3]/div/div[1]/p[2]",
+    "/html/body/main/section[3]/div/div[1]/p[3]",
+    "/html/body/main/section[4]/div/div[1]/div/p",
+    "/html/body/main/section[4]/div/div[1]/div/h2",
+    "/html/body/main/section[5]/div/div[1]/p",
+    "/html/body/main/section[5]/div/div[1]/h2",
+    "/html/body/main/section[6]/div/div/p[1]",
+    "/html/body/main/section[6]/div/div/h2",
+    "/html/body/main/section[6]/div/div/p[2]",
+    "/html/body/main/section[6]/div/form/small"
+  ],
+  "/about/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]",
+    "/html/body/main/section[2]/div/div[1]/div/h2",
+    "/html/body/main/section[2]/div/div[1]/div/p[1]",
+    "/html/body/main/section[2]/div/div[1]/div/p[2]",
+    "/html/body/main/section[2]/div/h2[1]",
+    "/html/body/main/section[2]/div/p[1]",
+    "/html/body/main/section[2]/div/div[2]/div[1]/h3",
+    "/html/body/main/section[2]/div/div[2]/div[1]/p",
+    "/html/body/main/section[2]/div/div[2]/div[2]/h3",
+    "/html/body/main/section[2]/div/div[2]/div[2]/p",
+    "/html/body/main/section[2]/div/div[2]/div[3]/h3",
+    "/html/body/main/section[2]/div/div[2]/div[3]/p",
+    "/html/body/main/section[2]/div/div[2]/div[4]/h3",
+    "/html/body/main/section[2]/div/div[2]/div[4]/p",
+    "/html/body/main/section[2]/div/h2[2]",
+    "/html/body/main/section[2]/div/p[2]"
+  ],
+  "/books/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]"
+  ],
+  "/children-family/": [
+    "/html/body/main/section[1]/div/div[1]/p[1]",
+    "/html/body/main/section[1]/div/div[1]/h1",
+    "/html/body/main/section[1]/div/div[1]/p[2]",
+    "/html/body/main/section[2]/div/div[1]/p",
+    "/html/body/main/section[2]/div/div[1]/h2",
+    "/html/body/main/section[2]/div/div[2]/article[1]/p[1]",
+    "/html/body/main/section[2]/div/div[2]/article[1]/h3",
+    "/html/body/main/section[2]/div/div[2]/article[1]/p[2]",
+    "/html/body/main/section[2]/div/div[2]/article[2]/p[1]",
+    "/html/body/main/section[2]/div/div[2]/article[2]/h3",
+    "/html/body/main/section[2]/div/div[2]/article[2]/p[2]",
+    "/html/body/main/section[2]/div/div[2]/article[3]/p[1]",
+    "/html/body/main/section[2]/div/div[2]/article[3]/h3",
+    "/html/body/main/section[2]/div/div[2]/article[3]/p[2]"
+  ],
+  "/contact/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]",
+    "/html/body/main/section[2]/div/div/h2",
+    "/html/body/main/section[2]/div/div/p",
+    "/html/body/main/section[2]/div/div/div/p[1]",
+    "/html/body/main/section[2]/div/div/div/p[2]",
+    "/html/body/main/section[2]/div/div/div/p[3]"
+  ],
+  "/devotionals/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]",
+    "/html/body/main/section[2]/div/div[1]/p"
+  ],
+  "/resources/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]"
+  ],
+  "/teachings/": [
+    "/html/body/main/section[1]/div/p[1]",
+    "/html/body/main/section[1]/div/h1",
+    "/html/body/main/section[1]/div/p[2]"
+  ]
+};
+
 function mergePage(globalValue, pageValue) {
   const merged = {
     adminTitle: pageValue?.adminTitle || globalValue?.adminTitle || "",
@@ -274,6 +384,15 @@ function mergePage(globalValue, pageValue) {
       ...(pageValue?.sections || [])
     ]
   };
+  if (merged.target === "main" && Object.hasOwn(mainTextSlots, merged.pagePath)) {
+    const present = new Set();
+    for (const section of merged.sections) {
+      for (const field of section.textFields || []) {
+        if (String(field.value ?? "").trim()) present.add(field.xpath);
+      }
+    }
+    merged.deletedText = mainTextSlots[merged.pagePath].filter(xpath => !present.has(xpath));
+  }
   if (pageValue?.seo) merged.seo = pageValue.seo;
   return merged;
 }
