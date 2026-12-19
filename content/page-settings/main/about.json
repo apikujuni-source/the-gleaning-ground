@@ -49,6 +49,12 @@
           "value": "Gleaning Ground is a place where people can gather enduring truth from God’s Word—truth that strengthens faith, forms character, and equips believers to live with purpose.\n"
         },
         {
+          "label": "Quotation — We believe no truth God gives is insignificant.",
+          "xpath": "/html/body/main/section[2]/div/div[1]/blockquote",
+          "mode": "text",
+          "value": "We believe no truth God gives is insignificant. Every insight can become nourishment for someone’s journey."
+        },
+        {
           "label": "Heading — Our mission",
           "xpath": "/html/body/main/section[2]/div/h2[1]",
           "mode": "text",
